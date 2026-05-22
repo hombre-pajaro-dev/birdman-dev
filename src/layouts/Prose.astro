@@ -1,0 +1,106 @@
+---
+import Base from './Base.astro';
+import BirdSeal from '../components/BirdSeal.astro';
+
+interface Props {
+  title: string;
+  date: Date;
+  tag: string;
+  readingTime: string;
+}
+const { title, date, tag, readingTime } = Astro.props;
+const formatted = date.toLocaleDateString('en-CA').replace(/-/g, '.');
+---
+<Base title={`${title} — birdman.dev`}>
+  <header class="px-14 py-5 border-b border-brand-border flex items-center justify-between">
+    <a href="/" class="flex items-center gap-3 no-underline">
+      <BirdSeal size={28} color="#EDE6E0" />
+      <span class="text-brand-fg font-medium" style="font-size:18px;letter-spacing:-0.04em">birdman</span>
+      <span class="text-brand-sunset font-medium" style="font-size:18px">.dev</span>
+    </a>
+    <a href="/writing" class="text-sm text-brand-fg-muted no-underline border-b border-transparent hover:border-brand-sunset pb-0.5 transition-colors">
+      ← all essays
+    </a>
+  </header>
+
+  <main class="max-w-[720px] mx-auto px-8 py-20">
+    <div class="flex items-baseline gap-4 text-xs tracking-widest uppercase text-brand-fg-subtle mb-8">
+      <span class="text-brand-sunset">·{tag}</span>
+      <span>{formatted}</span>
+      <span class="flex-1 h-px bg-brand-border self-center" />
+      <span>{readingTime}</span>
+    </div>
+
+    <h1 class="font-serif text-brand-fg font-normal leading-tight mb-10"
+        style="font-size:44px;letter-spacing:-0.02em">{title}</h1>
+
+    <div class="prose-essay">
+      <slot />
+    </div>
+  </main>
+
+  <footer class="px-14 py-8 border-t border-brand-border flex justify-between items-center text-xs text-brand-fg-subtle tracking-wide">
+    <div class="flex items-center gap-3">
+      <BirdSeal size={20} color="#EDE6E0" />
+      <span>birdman.dev · hombre pájaro</span>
+    </div>
+    <span class="text-brand-fg-muted">solo ok · flocks ok</span>
+  </footer>
+</Base>
+
+<style>
+  .prose-essay :global(p) {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.65;
+    color: #A89F9A;
+    margin-bottom: 1.5rem;
+  }
+  .prose-essay :global(h2) {
+    font-size: 24px;
+    font-weight: 500;
+    color: #EDE6E0;
+    letter-spacing: -0.02em;
+    margin: 2.5rem 0 1rem;
+  }
+  .prose-essay :global(h3) {
+    font-size: 18px;
+    font-weight: 500;
+    color: #EDE6E0;
+    margin: 2rem 0 0.75rem;
+  }
+  .prose-essay :global(a) {
+    color: #E97D4D;
+    text-decoration: none;
+    border-bottom: 1px solid #E97D4D44;
+  }
+  .prose-essay :global(a:hover) {
+    border-bottom-color: #E97D4D;
+  }
+  .prose-essay :global(blockquote) {
+    border-left: 2px solid #E97D4D;
+    padding-left: 1.25rem;
+    margin-left: 0;
+    font-style: italic;
+    color: #A89F9A;
+  }
+  .prose-essay :global(code) {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.875em;
+    background: #161C2E;
+    padding: 0.15em 0.4em;
+    border: 1px solid #2A2F44;
+  }
+  .prose-essay :global(pre) {
+    background: #161C2E;
+    border: 1px solid #2A2F44;
+    padding: 1.25rem;
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+  }
+  .prose-essay :global(pre code) {
+    background: none;
+    border: none;
+    padding: 0;
+  }
+</style>

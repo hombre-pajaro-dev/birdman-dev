@@ -1,0 +1,11 @@
+title: paperboy
+number: '·002'
+subtitle: static site engine
+blurb: The engine birdman.dev runs on. Markdown in, hand-tuned typography out. No JS unless you ask.
+tags:
+  - typescript
+  - ssg
+year: '2025'
+stars: '380'
+featured: false
+url: '#'

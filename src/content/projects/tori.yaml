@@ -1,0 +1,12 @@
+title: tori
+number: '·001'
+subtitle: a tiny terminal sequencer
+blurb: A 16-step MIDI sequencer that lives in your shell. Built for laptop sets where opening a DAW is a commitment. Vim-bindings, OSC out, ~3MB binary.
+tags:
+  - rust
+  - cli
+  - midi
+year: '2026'
+stars: 1.2k
+featured: true
+url: '#'

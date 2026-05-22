@@ -1,0 +1,348 @@
+---
+export const prerender = true;
+
+import Base from '../layouts/Base.astro';
+import BirdSeal from '../components/BirdSeal.astro';
+import Wordmark from '../components/Wordmark.astro';
+import { getCollection } from 'astro:content';
+import { createReader } from '@keystatic/core/reader';
+import keystaticConfig from '../../keystatic.config';
+
+const reader = createReader(process.cwd(), keystaticConfig);
+
+const [projects, releases, adventures, now, goals, allWriting] = await Promise.all([
+  reader.collections.projects.all(),
+  reader.collections.releases.all(),
+  reader.collections.adventures.all(),
+  reader.singletons.now.read(),
+  reader.singletons.goals.read(),
+  getCollection('writing'),
+]);
+
+const recentWriting = allWriting
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 5);
+
+const sortedAdventures = [...adventures].sort((a, b) =>
+  b.entry.yearMonth.localeCompare(a.entry.yearMonth)
+);
+---
+<Base>
+  <!-- Nav -->
+  <nav class="flex items-center justify-between px-14 py-5 border-b border-brand-border sticky top-0 z-10 bg-brand-bg/95 backdrop-blur">
+    <a href="/" class="flex items-center gap-3.5 no-underline">
+      <BirdSeal size={36} color="#EDE6E0" />
+      <Wordmark size={20} color="#EDE6E0" />
+      <span class="text-brand-sunset font-medium" style="font-size:20px">.dev</span>
+    </a>
+    <div class="flex gap-7 text-sm text-brand-fg-muted">
+      {(['work','music','writing','adventures','now','contact'] as const).map((x, i) => (
+        <a href={`#${x}`} class="no-underline pb-0.5 transition-colors"
+           style={i === 0
+             ? 'color:#EDE6E0;border-bottom:1px solid #E97D4D'
+             : 'color:#A89F9A;border-bottom:1px solid transparent'}>
+          ·{x}
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="px-14 py-24 border-b border-brand-border">
+    <div class="grid gap-16 items-center" style="grid-template-columns:1fr 360px">
+      <div>
+        <div class="text-xs tracking-[0.16em] uppercase text-brand-fg-subtle mb-6">
+          ·001 · gerardo rendon · el hombre pájaro
+        </div>
+        <h1 class="font-medium text-brand-fg m-0 leading-none" style="font-size:88px;letter-spacing:-0.045em">
+          software developer,<br />
+          musician, writer,<br />
+          <em class="font-serif font-normal text-brand-sunset not-italic" style="letter-spacing:-0.02em">
+            &amp; adventurer.
+          </em>
+        </h1>
+        <p class="font-serif text-brand-fg-muted mt-7 font-normal" style="font-size:19px;line-height:1.55;max-width:560px">
+          Building quiet, precise tools by day; writing songs and essays by night. This is the public ledger — code, releases, miles, and the goals I'm chasing this season.
+        </p>
+        <div class="mt-9 flex items-center gap-3">
+          <a href="#work" class="inline-block px-4 py-3 bg-brand-fg text-brand-bg text-sm font-medium no-underline">
+            read selected works →
+          </a>
+          <a href="#writing" class="inline-block px-4 py-3 border border-brand-fg text-brand-fg text-sm font-medium no-underline">
+            ·subscribe
+          </a>
+        </div>
+      </div>
+
+      <div class="grid place-items-center">
+        <div class="relative border border-brand-border bg-brand-surface" style="width:320px;height:320px;display:grid;place-items:center">
+          <BirdSeal size={240} color="#EDE6E0" />
+          <div class="absolute bottom-3 left-4 right-4 flex justify-between text-[10px] uppercase tracking-[0.1em] text-brand-fg-subtle">
+            <span>·hombre pájaro</span>
+            <span>est. 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Now -->
+  <section id="now" class="px-14 py-10 border-b border-brand-border bg-brand-surface">
+    <div class="grid grid-cols-4 gap-8">
+      {now && (
+        <>
+          <div>
+            <div class="text-[11px] tracking-[0.1em] uppercase text-brand-fg-subtle flex items-center gap-1.5 mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-sunset"></span>
+              ·now coding
+            </div>
+            <div class="text-brand-fg font-medium mb-1" style="font-size:17px;letter-spacing:-0.01em">{now.coding}</div>
+            <div class="font-serif italic text-brand-fg-subtle text-xs">{now.codingSub}</div>
+          </div>
+          <div>
+            <div class="text-[11px] tracking-[0.1em] uppercase text-brand-fg-subtle mb-2">·now playing</div>
+            <div class="text-brand-fg font-medium mb-1" style="font-size:17px;letter-spacing:-0.01em">{now.playing}</div>
+            <div class="font-serif italic text-brand-fg-subtle text-xs">{now.playingSub}</div>
+          </div>
+          <div>
+            <div class="text-[11px] tracking-[0.1em] uppercase text-brand-fg-subtle mb-2">·now reading</div>
+            <div class="text-brand-fg font-medium mb-1" style="font-size:17px;letter-spacing:-0.01em">{now.reading}</div>
+            <div class="font-serif italic text-brand-fg-subtle text-xs">{now.readingSub}</div>
+          </div>
+          <div>
+            <div class="text-[11px] tracking-[0.1em] uppercase text-brand-fg-subtle mb-2">·now wandering</div>
+            <div class="text-brand-fg font-medium mb-1" style="font-size:17px;letter-spacing:-0.01em">{now.wandering}</div>
+            <div class="font-serif italic text-brand-fg-subtle text-xs">{now.wanderingSub}</div>
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+
+  <!-- Software -->
+  <section id="work" class="px-14 py-20 border-b border-brand-border">
+    <div class="flex items-baseline gap-4 text-[11px] tracking-[0.12em] uppercase text-brand-fg-subtle mb-6">
+      <span class="text-brand-sunset">·02</span>
+      <span>selected works · code</span>
+      <span class="flex-1 h-px bg-brand-border self-center"></span>
+    </div>
+    <h2 class="font-medium text-brand-fg m-0 mb-3" style="font-size:44px;letter-spacing:-0.03em">Software</h2>
+    <p class="font-serif text-brand-fg-muted font-normal m-0 mb-10" style="font-size:17px;line-height:1.55;max-width:560px">
+      Things I've built and shipped. The clinical edge. Most are open source.
+    </p>
+    <div class="grid grid-cols-2 gap-4">
+      {projects.map(({ slug, entry }) => (
+        <a href={entry.url ?? '#'} class="block no-underline border border-brand-border bg-brand-surface p-6 relative hover:bg-brand-surface-hi transition-colors"
+           style={entry.featured ? 'background:#1F2640' : ''}>
+          {entry.featured && (
+            <div class="absolute -top-px -right-px bg-brand-sunset text-brand-bg px-2.5 py-1 text-[10px] tracking-[0.1em] uppercase font-medium">
+              ·featured
+            </div>
+          )}
+          <div class="flex justify-between text-[11px] text-brand-fg-subtle tracking-[0.06em] uppercase mb-4">
+            <span>{entry.number}</span>
+            <span>★ {entry.stars} · {entry.year}</span>
+          </div>
+          <div class="text-brand-fg font-medium mb-1" style="font-size:26px;letter-spacing:-0.02em">{entry.title}</div>
+          <div class="font-serif italic text-brand-fg-muted text-sm mb-3">{entry.subtitle}</div>
+          <p class="font-serif text-brand-fg-muted text-sm leading-relaxed m-0 mb-4">{entry.blurb}</p>
+          <div class="flex gap-1.5">
+            {entry.tags.map((t) => (
+              <span class="text-[10px] px-2 py-0.5 border border-brand-border text-brand-fg-muted tracking-[0.04em]">·{t}</span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Music -->
+  <section id="music" class="border-b border-brand-border" style="background:#A1C0DB">
+    <div class="px-14 py-20">
+      <div class="flex items-baseline gap-4 text-[11px] tracking-[0.12em] uppercase self-center mb-6" style="color:#0E1320aa">
+        <span style="color:#E97D4D">·03</span>
+        <span>releases · music</span>
+        <span class="flex-1 h-px self-center" style="background:#0E132033"></span>
+      </div>
+      <h2 class="font-medium m-0 mb-3" style="font-size:44px;letter-spacing:-0.03em;color:#0E1320">Music</h2>
+      <p class="font-serif font-normal m-0 mb-10" style="font-size:17px;line-height:1.55;max-width:560px;color:#0E132099">
+        Bedroom-recorded, late-shift mix. Mostly ambient &amp; post-rock; sometimes a kalimba sneaks in. Releases under <em>hombre pájaro</em>.
+      </p>
+      <div class="grid grid-cols-3 gap-4 mb-7">
+        {releases.map(({ entry }) => (
+          <div class="border p-5" style={`border-color:#0E132033;background:${entry.active ? '#0E1320' : 'transparent'}`}>
+            <div class="flex justify-between text-[10px] tracking-[0.1em] uppercase mb-3.5"
+                 style={`color:${entry.active ? '#E97D4D' : '#0E132066'}`}>
+              <span>·{entry.number}</span>
+              <span style="color:#0E132066">{entry.year}</span>
+            </div>
+            <div class="font-medium mb-1" style={`font-size:18px;letter-spacing:-0.01em;color:${entry.active ? '#EDE6E0' : '#0E1320'}`}>
+              {entry.title}
+            </div>
+            <div class="font-serif italic text-xs mb-4" style={`color:${entry.active ? '#A89F9A' : '#0E132066'}`}>
+              {entry.meta}
+            </div>
+            <div class="flex items-end gap-0.5 h-6">
+              {Array.from({ length: 32 }).map((_, i) => {
+                const h = entry.active
+                  ? 4 + Math.abs(Math.sin(i * 0.6)) * 20
+                  : 4 + Math.abs(Math.sin(i * 0.5)) * 12;
+                return (
+                  <div style={`width:2px;height:${h}px;background:${i < 12 && entry.active ? '#E97D4D' : '#0E132033'}`} />
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Writing -->
+  <section id="writing" class="px-14 py-20 border-b border-brand-border">
+    <div class="flex items-baseline gap-4 text-[11px] tracking-[0.12em] uppercase text-brand-fg-subtle mb-6">
+      <span class="text-brand-sunset">·04</span>
+      <span>essays · field notes</span>
+      <span class="flex-1 h-px bg-brand-border self-center"></span>
+    </div>
+    <h2 class="font-medium text-brand-fg m-0 mb-3" style="font-size:44px;letter-spacing:-0.03em">Writing</h2>
+    <p class="font-serif text-brand-fg-muted font-normal m-0" style="font-size:17px;line-height:1.55;max-width:560px">
+      Field notes from the intersection. Long-form essays on code, music, and the road.
+    </p>
+    <div class="mt-10 border-t border-brand-border">
+      {recentWriting.map((entry) => {
+        const d = entry.data.date.toLocaleDateString('en-CA').replace(/-/g, '.');
+        return (
+          <a href={`/writing/${entry.slug}`}
+             class="grid gap-5 py-5 border-b border-brand-border no-underline text-inherit items-baseline hover:bg-brand-surface transition-colors px-2 -mx-2"
+             style="grid-template-columns:120px 1fr 100px 60px">
+            <span class="text-xs text-brand-fg-subtle tracking-[0.06em]">{d}</span>
+            <span class="font-serif text-brand-fg font-normal" style="font-size:22px;letter-spacing:-0.01em">{entry.data.title}</span>
+            <span class="text-[11px] text-brand-fg-subtle tracking-[0.08em] uppercase">·{entry.data.tag}</span>
+            <span class="text-xs text-brand-fg-muted text-right">{entry.data.readingTime}</span>
+          </a>
+        );
+      })}
+    </div>
+    <div class="mt-8 flex items-center gap-3">
+      <a href="/writing" class="text-sm text-brand-fg no-underline pb-0.5" style="border-bottom:1px solid #E97D4D">
+        view all →
+      </a>
+      <span class="text-xs text-brand-fg-subtle">archive</span>
+    </div>
+  </section>
+
+  <!-- Adventures -->
+  <section id="adventures" class="border-b border-brand-border bg-brand-surface">
+    <div class="px-14 py-20">
+      <div class="flex items-baseline gap-4 text-[11px] tracking-[0.12em] uppercase text-brand-fg-subtle mb-6">
+        <span class="text-brand-sunset">·05</span>
+        <span>adventures · log</span>
+        <span class="flex-1 h-px bg-brand-border self-center"></span>
+      </div>
+      <h2 class="font-medium text-brand-fg m-0 mb-3" style="font-size:44px;letter-spacing:-0.03em">Adventures</h2>
+      <p class="font-serif text-brand-fg-muted font-normal m-0 mb-10" style="font-size:17px;line-height:1.55;max-width:560px">
+        Where the body has been while the mind was somewhere else.
+      </p>
+
+      <div class="grid gap-6" style="grid-template-columns:1.4fr 1fr">
+        <!-- Map placeholder -->
+        <div class="border border-brand-border relative overflow-hidden" style="height:360px;background:#0E1320;background-image:repeating-linear-gradient(45deg,#6E686211 0 1px,transparent 1px 12px)">
+          <div class="absolute inset-0 grid place-items-center">
+            <div class="text-[11px] text-brand-fg-subtle tracking-[0.1em] uppercase px-3 py-1.5 bg-brand-bg border border-brand-border">
+              map · 2025–2026
+            </div>
+          </div>
+        </div>
+
+        <!-- Log -->
+        <div class="flex flex-col gap-2">
+          {sortedAdventures.map(({ entry }) => (
+            <div class="grid gap-4 py-3 border-b border-brand-border" style="grid-template-columns:70px 1fr">
+              <span class="text-[11px] text-brand-fg-subtle tracking-[0.06em] pt-0.5">{entry.yearMonth}</span>
+              <div>
+                <div class="text-brand-fg font-medium" style="font-size:15px">{entry.place}</div>
+                <div class="font-serif italic text-brand-fg-muted text-sm mt-0.5">{entry.note}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Goals -->
+  <section class="px-14 py-20 border-b border-brand-border">
+    <div class="flex items-baseline gap-4 text-[11px] tracking-[0.12em] uppercase text-brand-fg-subtle mb-6">
+      <span class="text-brand-sunset">·06</span>
+      <span>goals · this season</span>
+      <span class="flex-1 h-px bg-brand-border self-center"></span>
+    </div>
+    {goals && (
+      <div class="grid gap-16" style="grid-template-columns:380px 1fr">
+        <div>
+          <h2 class="font-medium text-brand-fg m-0 mb-3" style="font-size:44px;letter-spacing:-0.03em">The chase</h2>
+          <p class="font-serif text-brand-fg-muted font-normal m-0" style="font-size:17px;line-height:1.55">
+            Public goals, updated monthly. Honest about the misses.
+            Updated <span class="text-brand-fg">{goals.updatedAt ?? '—'}</span>.
+          </p>
+        </div>
+        <div>
+          {goals.items.map((g) => (
+            <div class="py-5 border-b border-brand-border grid gap-5 items-center" style="grid-template-columns:1fr 80px">
+              <div>
+                <div class="text-brand-fg font-medium mb-1" style="font-size:16px;letter-spacing:-0.01em">{g.title}</div>
+                <div class="text-xs text-brand-fg-muted mb-3">{g.subtitle}</div>
+                <div class="h-0.5 bg-brand-border relative">
+                  <div class="h-full bg-brand-sunset absolute left-0 top-0" style={`width:${g.progress}%`}></div>
+                </div>
+              </div>
+              <div class="text-brand-fg text-right font-medium" style="font-size:28px;letter-spacing:-0.02em">
+                {g.progress}<span class="text-sm text-brand-fg-subtle">%</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="border-b border-brand-border" style="background:#A1C0DB">
+    <div class="px-14 py-20">
+      <div class="flex items-baseline gap-4 text-[11px] tracking-[0.12em] uppercase mb-6" style="color:#0E132066">
+        <span style="color:#E97D4D">·07</span>
+        <span>say hi</span>
+        <span class="flex-1 h-px self-center" style="background:#0E132033"></span>
+      </div>
+      <div class="grid grid-cols-2 gap-12 items-end">
+        <h2 class="font-medium m-0" style="font-size:56px;letter-spacing:-0.03em;line-height:1.05;color:#0E1320">
+          the table is set.<br />
+          <em class="font-serif font-normal not-italic" style="color:#E97D4D;letter-spacing:-0.02em">
+            pull up a chair.
+          </em>
+        </h2>
+        <div class="grid grid-cols-2 gap-4">
+          {[
+            { l: 'email',  v: 'gerry.rendon@gmail.com', href: 'mailto:gerry.rendon@gmail.com' },
+            { l: 'github', v: 'hombre-pajaro-dev',      href: 'https://github.com/hombre-pajaro-dev' },
+          ].map((x) => (
+            <a href={x.href} class="border p-4 no-underline" style="border-color:#0E132033;color:#0E1320">
+              <div class="text-[11px] tracking-[0.1em] uppercase mb-1.5" style="color:#0E132066">·{x.l}</div>
+              <div style="font-size:16px">{x.v}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="px-14 py-8 border-t border-brand-border flex justify-between items-center text-[11px] text-brand-fg-subtle tracking-wide">
+    <div class="flex items-center gap-3">
+      <BirdSeal size={22} color="#EDE6E0" />
+      <span>birdman.dev © 2026 hombre pájaro</span>
+    </div>
+    <span>built with astro</span>
+  </footer>
+</Base>

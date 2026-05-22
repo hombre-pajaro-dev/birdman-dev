@@ -1,0 +1,11 @@
+title: izakaya
+number: '·003'
+subtitle: self-hosted irc bridge
+blurb: A small melting pot for chat. Bridges Discord, Matrix, IRC into one room with one log. Solo OK; flocks OK.
+tags:
+  - go
+  - self-host
+year: '2025'
+stars: '612'
+featured: false
+url: '#'

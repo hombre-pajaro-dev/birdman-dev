@@ -1,0 +1,25 @@
+---
+export const prerender = true;
+
+import Prose from '../../layouts/Prose.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const essays = await getCollection('writing');
+  return essays.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+<Prose
+  title={entry.data.title}
+  date={entry.data.date}
+  tag={entry.data.tag}
+  readingTime={entry.data.readingTime}
+>
+  <Content />
+</Prose>

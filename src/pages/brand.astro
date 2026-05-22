@@ -1,0 +1,135 @@
+---
+export const prerender = true;
+
+import Base from '../layouts/Base.astro';
+import BirdSeal from '../components/BirdSeal.astro';
+import Wordmark from '../components/Wordmark.astro';
+
+const BRAND = {
+  bg: '#0E1320', surface: '#161C2E', surfaceHi: '#1F2640',
+  ink: '#A1C0DB', twilight: '#766187',
+  fg: '#EDE6E0', fgMuted: '#A89F9A', fgSubtle: '#6E6862',
+  border: '#2A2F44', sunset: '#E97D4D',
+};
+---
+<Base title="Brand Identity — birdman.dev">
+  <!-- Cover -->
+  <section style={`padding:72px 80px 64px;border-bottom:1px solid ${BRAND.border};background:${BRAND.bg};color:${BRAND.fg};font-family:'JetBrains Mono',monospace`}>
+    <div style="font-size:11px;letter-spacing:0.12em;color:#6E6862;text-transform:uppercase;display:flex;gap:16px;align-items:baseline">
+      <span style="color:#E97D4D">·01</span>
+      <span>brand identity guide · v2</span>
+      <span style="flex:1;height:1px;background:#2A2F44;align-self:center"></span>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:64px">
+      <div>
+        <div style="font-family:'Source Serif 4',serif;font-style:italic;font-size:28px;color:#A89F9A;margin-bottom:12px">
+          Hombre Pájaro
+        </div>
+        <h1 style="font-weight:500;font-size:128px;line-height:0.92;letter-spacing:-0.05em;margin:0;color:#EDE6E0">
+          birdman<span style="color:#E97D4D">.</span>dev
+        </h1>
+        <div style="margin-top:28px;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#A89F9A">
+          Solo OK <span style="color:#6E6862;margin:0 8px">·</span> Flocks OK
+        </div>
+      </div>
+      <BirdSeal size={240} color="#EDE6E0" />
+    </div>
+
+    <div style="margin-top:64px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;font-size:13px;color:#A89F9A;line-height:1.6">
+      <div>
+        <div style="font-size:11px;letter-spacing:0.12em;color:#6E6862;text-transform:uppercase;margin-bottom:8px">the strange bird</div>
+        A multi-hyphenate identity — software developer, musician, writer, adventurer. One judgment-free signal across every niche.
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.12em;color:#6E6862;text-transform:uppercase;margin-bottom:8px">the big why</div>
+        To champion creative freedom by bridging technical precision and artistic spontaneity. Code and craft, symbiotic.
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.12em;color:#6E6862;text-transform:uppercase;margin-bottom:8px">the storyworld</div>
+        A circular seal as melting pot. Behind-the-scenes integrity, evolutionary transformation, spontaneous adventure.
+      </div>
+    </div>
+  </section>
+
+  <!-- Palette -->
+  <section style={`padding:72px 80px;border-bottom:1px solid ${BRAND.border};background:${BRAND.bg};color:${BRAND.fg};font-family:'JetBrains Mono',monospace`}>
+    <div style="font-size:11px;letter-spacing:0.12em;color:#6E6862;text-transform:uppercase;display:flex;gap:16px;align-items:baseline">
+      <span style="color:#E97D4D">·04</span><span>palette · dark technical</span>
+      <span style="flex:1;height:1px;background:#2A2F44;align-self:center"></span>
+    </div>
+    <h2 style="font-weight:500;font-size:32px;letter-spacing:-0.02em;margin:32px 0 0">Color</h2>
+    <p style="font-family:'Source Serif 4',serif;font-size:16px;line-height:1.55;color:#A89F9A;margin-top:12px;max-width:640px">
+      A dark technical palette. Deep ink grounds; navy-blue brand; sunset orange as the single accent.
+    </p>
+    <div style="margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #2A2F44">
+      {[
+        { name: 'Page',        hex: BRAND.bg,       usage: 'root canvas' },
+        { name: 'Surface',     hex: BRAND.surface,  usage: 'cards · panels' },
+        { name: 'Surface Hi',  hex: BRAND.surfaceHi,usage: 'raised cards' },
+        { name: 'Brand Ink',   hex: BRAND.ink,      usage: 'brand navy · highlights', light: true },
+        { name: 'Foreground',  hex: BRAND.fg,       usage: 'primary text', light: true },
+        { name: 'Muted',       hex: BRAND.fgMuted,  usage: 'secondary · prose', light: true },
+        { name: 'Subtle',      hex: BRAND.fgSubtle, usage: 'captions · meta', light: true },
+        { name: 'Sunset',      hex: BRAND.sunset,   usage: 'single accent · CTAs' },
+      ].map((s) => (
+        <div style={`background:${s.hex};padding:24px;height:200px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid #2A2F44;border-bottom:1px solid #2A2F44;color:${s.light ? '#0E1320' : '#EDE6E0'}`}>
+          <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.7">{s.usage}</div>
+          <div>
+            <div style="font-size:18px;font-weight:500">{s.name}</div>
+            <div style="font-size:11px;margin-top:4px;opacity:0.7">{s.hex.toUpperCase()}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Seal variants -->
+  <section style={`padding:72px 80px;border-bottom:1px solid ${BRAND.border};background:${BRAND.bg};color:${BRAND.fg};font-family:'JetBrains Mono',monospace`}>
+    <div style="font-size:11px;letter-spacing:0.12em;color:#6E6862;text-transform:uppercase;display:flex;gap:16px;align-items:baseline">
+      <span style="color:#E97D4D">·02</span><span>primary seal</span>
+      <span style="flex:1;height:1px;background:#2A2F44;align-self:center"></span>
+    </div>
+    <div style="margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #2A2F44">
+      {[
+        { label: 'primary · warm bone', color: BRAND.fg,      bg: BRAND.bg },
+        { label: 'tech blue',           color: BRAND.ink,     bg: BRAND.surface },
+        { label: 'sunset',              color: BRAND.sunset,  bg: BRAND.surfaceHi },
+        { label: 'twilight',            color: BRAND.twilight,bg: BRAND.surface },
+        { label: 'muted',               color: BRAND.fgMuted, bg: BRAND.bg },
+        { label: 'on accent',           color: BRAND.bg,      bg: BRAND.sunset },
+      ].map((v) => (
+        <div style={`background:${v.bg};padding:32px;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;border-right:1px solid #2A2F44;border-bottom:1px solid #2A2F44;min-height:240px`}>
+          <BirdSeal size={160} color={v.color} />
+          <div style="font-size:10px;letter-spacing:0.1em;color:#6E6862;text-transform:uppercase">{v.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Wordmark -->
+  <section style={`padding:72px 80px 88px;background:${BRAND.bg};color:${BRAND.fg};font-family:'JetBrains Mono',monospace`}>
+    <div style="font-size:11px;letter-spacing:0.12em;color:#6E6862;text-transform:uppercase;display:flex;gap:16px;align-items:baseline">
+      <span style="color:#E97D4D">·03</span><span>wordmark · lockups</span>
+      <span style="flex:1;height:1px;background:#2A2F44;align-self:center"></span>
+    </div>
+    <div style="margin-top:40px;padding:64px 48px;background:#161C2E;border:1px solid #2A2F44;display:flex;justify-content:center">
+      <Wordmark size={120} color="#EDE6E0" />
+    </div>
+
+    <div style="margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      {[
+        { label: 'horizontal · primary', bg: BRAND.bg },
+        { label: 'horizontal · surface', bg: BRAND.surface },
+      ].map((cell) => (
+        <div style={`background:${cell.bg};padding:48px;border:1px solid #2A2F44;display:flex;flex-direction:column;gap:24px;align-items:center;justify-content:center;min-height:200px`}>
+          <div style="display:flex;align-items:center;gap:28px">
+            <BirdSeal size={64} color="#EDE6E0" />
+            <Wordmark size={36} color="#EDE6E0" />
+          </div>
+          <div style="font-size:10px;letter-spacing:0.1em;color:#6E6862;text-transform:uppercase">{cell.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

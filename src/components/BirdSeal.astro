@@ -1,0 +1,26 @@
+---
+interface Props {
+  size?: number;
+  color?: string;
+  class?: string;
+}
+const { size = 160, color = '#EDE6E0', class: className } = Astro.props;
+---
+<div
+  class={className}
+  aria-label="Birdman seal"
+  style={[
+    `width:${size}px`,
+    `height:${size}px`,
+    `background-color:${color}`,
+    '-webkit-mask-image:url(/logo.svg)',
+    'mask-image:url(/logo.svg)',
+    '-webkit-mask-size:contain',
+    'mask-size:contain',
+    '-webkit-mask-repeat:no-repeat',
+    'mask-repeat:no-repeat',
+    '-webkit-mask-position:center',
+    'mask-position:center',
+    'flex-shrink:0',
+  ].join(';')}
+/>

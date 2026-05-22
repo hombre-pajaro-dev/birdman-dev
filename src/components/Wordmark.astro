@@ -1,0 +1,10 @@
+---
+interface Props {
+  size?: number;
+  color?: string;
+}
+const { size = 48, color = '#EDE6E0' } = Astro.props;
+---
+<span style={`font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:${size}px;letter-spacing:-0.04em;color:${color};line-height:1;display:inline-block`}>
+  birdman
+</span>
